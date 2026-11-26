@@ -1,0 +1,308 @@
+[
+  {
+    "address": "210 Orchard Lane",
+    "care_offerings": "Assisted Living",
+    "city": "Maplewood",
+    "name": "Bellhaven of Maplewood",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-maplewood",
+    "state": "OH",
+    "zip": "44280"
+  },
+  {
+    "address": "875 Elm Street",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "New Carlisle",
+    "name": "Bellhaven of New Carlisle",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-new-carlisle",
+    "state": "OH",
+    "zip": "45344"
+  },
+  {
+    "address": "2301 Cleveland Road",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Wooster",
+    "name": "Bellhaven of Wooster",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-wooster",
+    "state": "OH",
+    "zip": "44691"
+  },
+  {
+    "address": "55 Ridgewood Avenue",
+    "care_offerings": "Assisted Living",
+    "city": "Akron",
+    "name": "Bellhaven Terrace of Akron",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-terrace-of-akron",
+    "state": "OH",
+    "zip": "44313"
+  },
+  {
+    "address": "980 W Michigan Ave",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Saline",
+    "name": "Bellhaven of Saline",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-saline",
+    "state": "MI",
+    "zip": "48176"
+  },
+  {
+    "address": "1610 College Ave",
+    "care_offerings": "Assisted Living",
+    "city": "Goshen",
+    "name": "Bellhaven of Goshen",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-goshen",
+    "state": "IN",
+    "zip": "46526"
+  },
+  {
+    "address": "341 Chestnut St",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Meadville",
+    "name": "Bellhaven of Meadville",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-meadville",
+    "state": "PA",
+    "zip": "16335"
+  },
+  {
+    "address": "700 Carpenter Rd",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Defiance",
+    "name": "Bellhaven of Defiance",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-defiance",
+    "state": "OH",
+    "zip": "43512"
+  },
+  {
+    "address": "4850 NW Sylvania Ave",
+    "care_offerings": "Memory Support",
+    "city": "Toledo",
+    "name": "Bellhaven Woods of Toledo",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-woods-of-toledo",
+    "state": "OH",
+    "zip": "43623"
+  },
+  {
+    "address": "199 Barks Rd W",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Marion",
+    "name": "Bellhaven of Marion",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-marion",
+    "state": "OH",
+    "zip": "43302"
+  },
+  {
+    "address": "3222 Gull Rd",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Kalamazoo",
+    "name": "Bellhaven of Kalamazoo",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-kalamazoo",
+    "state": "MI",
+    "zip": "49048"
+  },
+  {
+    "address": "1125 Logan Blvd",
+    "care_offerings": "Assisted Living",
+    "city": "Altoona",
+    "name": "Bellhaven Court of Altoona",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-court-of-altoona",
+    "state": "PA",
+    "zip": "16602"
+  },
+  {
+    "address": "3985 Broadway",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Grove City",
+    "name": "Bellhaven Rehabilitation & Nursing of Grove City",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-rehabilitation-nursing-of-grove-city",
+    "state": "OH",
+    "zip": "43123"
+  },
+  {
+    "address": "7420 Sycamore Ridge Dr",
+    "care_offerings": "Assisted Living",
+    "city": "Miamisburg",
+    "name": "Bellhaven at Sycamore Ridge",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-at-sycamore-ridge",
+    "state": "OH",
+    "zip": "45342"
+  },
+  {
+    "address": "2210 Salem Ave",
+    "care_offerings": "Memory Support",
+    "city": "Dayton",
+    "name": "The Arbors at Bellhaven - Dayton",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/the-arbors-at-bellhaven-dayton",
+    "state": "OH",
+    "zip": "45406"
+  },
+  {
+    "address": "1631 Claremont Ave",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Ashland",
+    "name": "Bellhaven Healthcare Centre of Ashland",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-healthcare-centre-of-ashland",
+    "state": "OH",
+    "zip": "44805"
+  },
+  {
+    "address": "1420 Harbor Point Dr",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Port Clinton",
+    "name": "Bellhaven of Port Clinton",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-port-clinton",
+    "state": "OH",
+    "zip": "43452"
+  },
+  {
+    "address": "4930 W Lake Rd",
+    "care_offerings": "Assisted Living Memory Support",
+    "city": "Erie",
+    "name": "Bellhaven Shores of Erie",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-shores-of-erie",
+    "state": "PA",
+    "zip": "16505"
+  },
+  {
+    "address": "3313 Wilmington Pike",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Kettering",
+    "name": "Bellhaven of Kettering",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-kettering",
+    "state": "OH",
+    "zip": "45429"
+  },
+  {
+    "address": "750 Stewart Rd",
+    "care_offerings": "Assisted Living",
+    "city": "Monroe",
+    "name": "Bellhaven Gardens of Monroe",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-gardens-of-monroe",
+    "state": "MI",
+    "zip": "48162"
+  },
+  {
+    "address": "45 St Lawrence Dr",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Tiffin",
+    "name": "Bellhaven of Tiffin",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-tiffin",
+    "state": "OH",
+    "zip": "44883"
+  },
+  {
+    "address": "805 Colegate Dr",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Marietta",
+    "name": "Bellhaven of Marietta",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-marietta",
+    "state": "OH",
+    "zip": "45750"
+  },
+  {
+    "address": "3115 N Cole St",
+    "care_offerings": "Assisted Living",
+    "city": "Lima",
+    "name": "Bellhaven Crossings of Lima",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-crossings-of-lima",
+    "state": "OH",
+    "zip": "45801"
+  },
+  {
+    "address": "2680 Maple Ave",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Zanesville",
+    "name": "Bellhaven of Zanesville",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-zanesville",
+    "state": "OH",
+    "zip": "43701"
+  },
+  {
+    "address": "150 River St",
+    "care_offerings": "Assisted Living",
+    "city": "Chagrin Falls",
+    "name": "Bellhaven of Chagrin Falls",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-chagrin-falls",
+    "state": "OH",
+    "zip": "44022"
+  },
+  {
+    "address": "8060 Willow Creek Ln",
+    "care_offerings": "Memory Support",
+    "city": "Portage",
+    "name": "Bellhaven Willow Creek",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-willow-creek",
+    "state": "MI",
+    "zip": "49024"
+  },
+  {
+    "address": "3156 W Prospect Rd",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Ashtabula",
+    "name": "Bellhaven of Ashtabula",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-ashtabula",
+    "state": "OH",
+    "zip": "44004"
+  },
+  {
+    "address": "1120 W Main St",
+    "care_offerings": "Assisted Living",
+    "city": "Owosso",
+    "name": "Bellhaven of Owosso",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-owosso",
+    "state": "MI",
+    "zip": "48867"
+  },
+  {
+    "address": "2222 Gallia St",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Portsmouth",
+    "name": "Bellhaven of Portsmouth",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-portsmouth",
+    "state": "OH",
+    "zip": "45662"
+  },
+  {
+    "address": "2000 Hospital Dr",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Batavia",
+    "name": "Bellhaven of Batavia",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia",
+    "state": "OH",
+    "zip": "45103"
+  },
+  {
+    "address": "118 Union Square Dr",
+    "care_offerings": "Assisted Living",
+    "city": "New Albany",
+    "name": "Bellhaven at Union Square",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-at-union-square",
+    "state": "OH",
+    "zip": "43054"
+  },
+  {
+    "address": "640 Walnut Bottom Rd",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Carlisle",
+    "name": "Bellhaven of Carlisle",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-carlisle",
+    "state": "PA",
+    "zip": "17015"
+  },
+  {
+    "address": "4390 Darrow Rd",
+    "care_offerings": "Assisted Living",
+    "city": "Hudson",
+    "name": "Amberly Manor",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/amberly-manor",
+    "state": "OH",
+    "zip": "44236"
+  },
+  {
+    "address": "1250 NW Franklin Street",
+    "care_offerings": "Short-Term Rehabilitation & Nursing",
+    "city": "Chesterton",
+    "name": "Bellhaven of Chesterton",
+    "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-chesterton",
+    "state": "IN",
+    "zip": "46304"
+  }
+]
