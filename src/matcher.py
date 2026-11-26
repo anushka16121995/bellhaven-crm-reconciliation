@@ -130,7 +130,18 @@ def find_best_match(website_location, crm_accounts):
         )
 
     if not candidates:
-        return None
+        return {
+            "account": None,
+            "evidence": {
+                "score": 0,
+                "city_match": False,
+                "state_match": False,
+                "zip_match": False,
+                "address_match": False,
+                "name_similarity": 0,
+            },
+            "classification": "create",
+        }
 
     candidates.sort(
         key=lambda candidate: candidate["evidence"]["score"],
