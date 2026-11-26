@@ -11,18 +11,19 @@ DEFAULT_API_BASE_URL = (
 
 class CRMClient:
     def __init__(self, api_base_url=None, token=None):
-        self.api_base_url = (
-            api_base_url
-            or os.getenv("BELLHAVEN_API_BASE_URL")
-            or DEFAULT_API_BASE_URL
-        )
+        if api_base_url:
+            self.api_base_url = api_base_url
+        else:
+            from src.config import get_api_base_url
 
-        self.token = token or os.getenv("BELLHAVEN_API_TOKEN")
+            self.api_base_url = get_api_base_url()
 
-        if not self.token:
-            raise ValueError(
-                "BELLHAVEN_API_TOKEN environment variable is required"
-            )
+        if token:
+            self.token = token
+        else:
+            from src.config import get_api_token
+
+            self.token = get_api_token()
 
     def _request(self, method, path, payload=None):
         url = f"{self.api_base_url}{path}"
