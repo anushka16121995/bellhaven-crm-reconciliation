@@ -52,7 +52,7 @@ def get_directory_links(page_html):
     """
 
     pattern = (
-        r'<h3><a href="([^"]+)">(.*?)</a></h3>\s*'
+        r'<h3>\s*<a href="([^"]+)">(.*?)</a>\s*</h3>\s*'
         r'<div class="city">([^,]+),\s*([A-Z]{2})</div>'
     )
 
