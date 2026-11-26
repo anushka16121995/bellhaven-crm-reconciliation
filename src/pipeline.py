@@ -1,3 +1,8 @@
+from src.logging_config import (
+    configure_logging,
+    create_run_id,
+    log_event,
+)
 import json
 from pathlib import Path
 
@@ -105,5 +110,38 @@ def generate_and_save_proposals(client):
 
 
 if __name__ == "__main__":
-    crm_client = CRMClient()
-    generate_and_save_proposals(crm_client)
+    logger = configure_logging()
+    run_id = create_run_id()
+
+    log_event(
+        logger,
+        "pipeline_started",
+        run_id=run_id,
+    )
+
+    try:
+        crm_client = CRMClient()
+
+        generate_and_save_proposals(
+            crm_client
+        )
+
+        log_event(
+            logger,
+            "pipeline_completed",
+            run_id=run_id,
+        )
+
+    except Exception as error:
+        logger.exception(
+            "pipeline_failed",
+            extra={
+                "context": {
+                    "event": "pipeline_failed",
+                    "run_id": run_id,
+                    "error": str(error),
+                }
+            },
+        )
+
+        raise
