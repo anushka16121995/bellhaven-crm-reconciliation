@@ -1,0 +1,1530 @@
+[
+  {
+    "account": {
+      "account_id": "001L3LGR6W69J8DYYV",
+      "billing_city": "Maplewood",
+      "billing_state": "OH",
+      "billing_street": "210 Orchard Ln",
+      "billing_zip": "44280",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven of Maplewood",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(614) 250-9447",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:20:43+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofmaplewood|001L3LGR6W69J8DYYV|update|{\"billing_street\": \"210 Orchard Lane\"}",
+    "score": 10.0,
+    "site": {
+      "address": "210 Orchard Lane",
+      "care_offerings": "Assisted Living",
+      "city": "Maplewood",
+      "name": "Bellhaven of Maplewood",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-maplewood",
+      "state": "OH",
+      "zip": "44280"
+    },
+    "target": {
+      "billing_street": "210 Orchard Lane"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001AQGPZ5G5VRES536",
+      "billing_city": "New Carlisle",
+      "billing_state": "OH",
+      "billing_street": "875 Elm St",
+      "billing_zip": "45344",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 156000,
+      "name": "Bellhaven of New Carlisle",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(614) 900-2177",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:21:28+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofnewcarlisle|001AQGPZ5G5VRES536|update|{\"billing_street\": \"875 Elm Street\"}",
+    "score": 12.0,
+    "site": {
+      "address": "875 Elm Street",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "New Carlisle",
+      "name": "Bellhaven of New Carlisle",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-new-carlisle",
+      "state": "OH",
+      "zip": "45344"
+    },
+    "target": {
+      "billing_street": "875 Elm Street"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001W5G121A7SMRP58M",
+      "billing_city": "Wooster",
+      "billing_state": "OH",
+      "billing_street": "2301 Cleveland Rd",
+      "billing_zip": "44691",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 25000,
+      "name": "Bellhaven of Wooster",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(517) 712-7557",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:21:32+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofwooster|001W5G121A7SMRP58M|update|{\"billing_street\": \"2301 Cleveland Road\"}",
+    "score": 10.0,
+    "site": {
+      "address": "2301 Cleveland Road",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Wooster",
+      "name": "Bellhaven of Wooster",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-wooster",
+      "state": "OH",
+      "zip": "44691"
+    },
+    "target": {
+      "billing_street": "2301 Cleveland Road"
+    }
+  },
+  {
+    "account": {
+      "account_id": "0019Y4J61ZBG4R00CD",
+      "billing_city": "Akron",
+      "billing_state": "OH",
+      "billing_street": "55 Ridgewood Ave",
+      "billing_zip": "44313",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 101000,
+      "name": "Bellhaven Terrace of Akron",
+      "note": "",
+      "outstanding_ar": 9000,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(260) 899-4605",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:21:37+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhaventerraceofakron|0019Y4J61ZBG4R00CD|update|{\"billing_street\": \"55 Ridgewood Avenue\"}",
+    "score": 12.0,
+    "site": {
+      "address": "55 Ridgewood Avenue",
+      "care_offerings": "Assisted Living",
+      "city": "Akron",
+      "name": "Bellhaven Terrace of Akron",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-terrace-of-akron",
+      "state": "OH",
+      "zip": "44313"
+    },
+    "target": {
+      "billing_street": "55 Ridgewood Avenue"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001MVVAPY6U5TVYRC4",
+      "billing_city": "Saline",
+      "billing_state": "MI",
+      "billing_street": "980 West Michigan Avenue",
+      "billing_zip": "48176",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven of Saline",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(614) 868-2766",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:21:41+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofsaline|001MVVAPY6U5TVYRC4|update|{\"billing_street\": \"980 W Michigan Ave\"}",
+    "score": 10.0,
+    "site": {
+      "address": "980 W Michigan Ave",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Saline",
+      "name": "Bellhaven of Saline",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-saline",
+      "state": "MI",
+      "zip": "48176"
+    },
+    "target": {
+      "billing_street": "980 W Michigan Ave"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001JQER1RMYKNRLNME",
+      "billing_city": "Goshen",
+      "billing_state": "IN",
+      "billing_street": "1610 College Avenue",
+      "billing_zip": "46526",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 121000,
+      "name": "Bellhaven of Goshen",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(517) 409-8156",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:21:45+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofgoshen|001JQER1RMYKNRLNME|update|{\"billing_street\": \"1610 College Ave\"}",
+    "score": 12.0,
+    "site": {
+      "address": "1610 College Ave",
+      "care_offerings": "Assisted Living",
+      "city": "Goshen",
+      "name": "Bellhaven of Goshen",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-goshen",
+      "state": "IN",
+      "zip": "46526"
+    },
+    "target": {
+      "billing_street": "1610 College Ave"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001KC1NG7EZDEKKA3T",
+      "billing_city": "Meadville",
+      "billing_state": "PA",
+      "billing_street": "341 Chestnut Street",
+      "billing_zip": "16335",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 87000,
+      "name": "Bellhaven of Meadville",
+      "note": "",
+      "outstanding_ar": 1000,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(419) 848-5389",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:21:49+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofmeadville|001KC1NG7EZDEKKA3T|update|{\"billing_street\": \"341 Chestnut St\"}",
+    "score": 12.0,
+    "site": {
+      "address": "341 Chestnut St",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Meadville",
+      "name": "Bellhaven of Meadville",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-meadville",
+      "state": "PA",
+      "zip": "16335"
+    },
+    "target": {
+      "billing_street": "341 Chestnut St"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001R4PXTUD9R6FNN8V",
+      "billing_city": "Defiance",
+      "billing_state": "OH",
+      "billing_street": "700 Carpenter Road",
+      "billing_zip": "43512",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 66000,
+      "name": "Bellhaven of Defiance",
+      "note": "",
+      "outstanding_ar": 9500,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(231) 238-4862",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:21:53+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofdefiance|001R4PXTUD9R6FNN8V|update|{\"billing_street\": \"700 Carpenter Rd\"}",
+    "score": 10.0,
+    "site": {
+      "address": "700 Carpenter Rd",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Defiance",
+      "name": "Bellhaven of Defiance",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-defiance",
+      "state": "OH",
+      "zip": "43512"
+    },
+    "target": {
+      "billing_street": "700 Carpenter Rd"
+    }
+  },
+  {
+    "account": {
+      "account_id": "0014DHACE6WQU3RMM5",
+      "billing_city": "Toledo",
+      "billing_state": "OH",
+      "billing_street": "4850 Northwest Sylvania Avenue",
+      "billing_zip": "43623",
+      "care_type": "Memory Care",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 54000,
+      "name": "Bellhaven Woods of Toledo",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(734) 388-8242",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:21:58+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenwoodsoftoledo|0014DHACE6WQU3RMM5|update|{\"billing_street\": \"4850 NW Sylvania Ave\"}",
+    "score": 10.0,
+    "site": {
+      "address": "4850 NW Sylvania Ave",
+      "care_offerings": "Memory Support",
+      "city": "Toledo",
+      "name": "Bellhaven Woods of Toledo",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-woods-of-toledo",
+      "state": "OH",
+      "zip": "43623"
+    },
+    "target": {
+      "billing_street": "4850 NW Sylvania Ave"
+    }
+  },
+  {
+    "account": {
+      "account_id": "0015L38R1Z5947ZZP7",
+      "billing_city": "Marion",
+      "billing_state": "OH",
+      "billing_street": "199 Barks Road West",
+      "billing_zip": "43302",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 87000,
+      "name": "Bellhaven of Marion",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(330) 314-3109",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:22:02+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofmarion|0015L38R1Z5947ZZP7|update|{\"billing_street\": \"199 Barks Rd W\"}",
+    "score": 10.0,
+    "site": {
+      "address": "199 Barks Rd W",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Marion",
+      "name": "Bellhaven of Marion",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-marion",
+      "state": "OH",
+      "zip": "43302"
+    },
+    "target": {
+      "billing_street": "199 Barks Rd W"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001NSHWKQD0YJLPQ20",
+      "billing_city": "Kalamazoo",
+      "billing_state": "MI",
+      "billing_street": "3222 Gull Road",
+      "billing_zip": "49048",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven of Kalamazoo",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(231) 460-1964",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:22:06+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofkalamazoo|001NSHWKQD0YJLPQ20|update|{\"billing_street\": \"3222 Gull Rd\"}",
+    "score": 10.0,
+    "site": {
+      "address": "3222 Gull Rd",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Kalamazoo",
+      "name": "Bellhaven of Kalamazoo",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-kalamazoo",
+      "state": "MI",
+      "zip": "49048"
+    },
+    "target": {
+      "billing_street": "3222 Gull Rd"
+    }
+  },
+  {
+    "account": {
+      "account_id": "0011D2P3CWSHMF81C8",
+      "billing_city": "Altoona",
+      "billing_state": "PA",
+      "billing_street": "1125 Logan Boulevard",
+      "billing_zip": "16602",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 61000,
+      "name": "Bellhaven Court of Altoona",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(517) 573-9493",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:22:10+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavencourtofaltoona|0011D2P3CWSHMF81C8|update|{\"billing_street\": \"1125 Logan Blvd\"}",
+    "score": 10.0,
+    "site": {
+      "address": "1125 Logan Blvd",
+      "care_offerings": "Assisted Living",
+      "city": "Altoona",
+      "name": "Bellhaven Court of Altoona",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-court-of-altoona",
+      "state": "PA",
+      "zip": "16602"
+    },
+    "target": {
+      "billing_street": "1125 Logan Blvd"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001TZCSTBZFM6K5BGN",
+      "billing_city": "Grove City",
+      "billing_state": "OH",
+      "billing_street": "3985 Broadway",
+      "billing_zip": "43123",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven Rehab and Nursing of Grove City",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(614) 555-7729",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:22:24+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 0.89,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenrehabilitationnursingofgrovecity|001TZCSTBZFM6K5BGN|update|{\"name\": \"Bellhaven Rehabilitation & Nursing of Grove City\"}",
+    "score": 11.68,
+    "site": {
+      "address": "3985 Broadway",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Grove City",
+      "name": "Bellhaven Rehabilitation & Nursing of Grove City",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-rehabilitation-nursing-of-grove-city",
+      "state": "OH",
+      "zip": "43123"
+    },
+    "target": {
+      "name": "Bellhaven Rehabilitation & Nursing of Grove City"
+    }
+  },
+  {
+    "account": {
+      "account_id": "00191H7JR16471SZ34",
+      "billing_city": "Miamisburg",
+      "billing_state": "OH",
+      "billing_street": "7420 Sycamore Ridge Dr",
+      "billing_zip": "45342",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven of Sycamore Ridge",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(419) 982-7764",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:22:30+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 0.92,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenatsycamoreridge|00191H7JR16471SZ34|update|{\"name\": \"Bellhaven at Sycamore Ridge\"}",
+    "score": 11.75,
+    "site": {
+      "address": "7420 Sycamore Ridge Dr",
+      "care_offerings": "Assisted Living",
+      "city": "Miamisburg",
+      "name": "Bellhaven at Sycamore Ridge",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-at-sycamore-ridge",
+      "state": "OH",
+      "zip": "45342"
+    },
+    "target": {
+      "name": "Bellhaven at Sycamore Ridge"
+    }
+  },
+  {
+    "account": {
+      "account_id": "0010KJFP601YNTZVDA",
+      "billing_city": "Dayton",
+      "billing_state": "OH",
+      "billing_street": "2210 Salem Ave",
+      "billing_zip": "45406",
+      "care_type": "Memory Care",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Arbors at Bellhaven Dayton",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(216) 659-9837",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:22:34+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 0.94,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesthearborsatbellhavendayton|0010KJFP601YNTZVDA|update|{\"name\": \"The Arbors at Bellhaven - Dayton\"}",
+    "score": 11.82,
+    "site": {
+      "address": "2210 Salem Ave",
+      "care_offerings": "Memory Support",
+      "city": "Dayton",
+      "name": "The Arbors at Bellhaven - Dayton",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/the-arbors-at-bellhaven-dayton",
+      "state": "OH",
+      "zip": "45406"
+    },
+    "target": {
+      "name": "The Arbors at Bellhaven - Dayton"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001RJ0D7Z5MAZN5HX5",
+      "billing_city": "Ashland",
+      "billing_state": "OH",
+      "billing_street": "1631 Claremont Ave",
+      "billing_zip": "44805",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven Health Care Center of Ashland",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(734) 319-7813",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:22:38+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 0.97,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenhealthcarecentreofashland|001RJ0D7Z5MAZN5HX5|update|{\"name\": \"Bellhaven Healthcare Centre of Ashland\"}",
+    "score": 11.91,
+    "site": {
+      "address": "1631 Claremont Ave",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Ashland",
+      "name": "Bellhaven Healthcare Centre of Ashland",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-healthcare-centre-of-ashland",
+      "state": "OH",
+      "zip": "44805"
+    },
+    "target": {
+      "name": "Bellhaven Healthcare Centre of Ashland"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001CVBBCSDM7YHN220",
+      "billing_city": "Erie",
+      "billing_state": "PA",
+      "billing_street": "4930 W Lake Rd",
+      "billing_zip": "16505",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven Shores of Erie",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(419) 495-1741",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:22:44+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenshoresoferie|001CVBBCSDM7YHN220|update|{\"care_type\": \"Memory Care\"}",
+    "score": 12.0,
+    "site": {
+      "address": "4930 W Lake Rd",
+      "care_offerings": "Assisted Living Memory Support",
+      "city": "Erie",
+      "name": "Bellhaven Shores of Erie",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-shores-of-erie",
+      "state": "PA",
+      "zip": "16505"
+    },
+    "target": {
+      "care_type": "Memory Care"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001WR41PYNWXCAE2X4",
+      "billing_city": "Kettering",
+      "billing_state": "OH",
+      "billing_street": "3313 Wilmington Pike",
+      "billing_zip": "45429",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Kettering Care Centre",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "001FJZYHR7MLFMNPLL",
+      "parent_name": "Harborview Care Group (Parent Account)",
+      "phone": "(419) 600-2603",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "reparent",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:22:55+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 0.46,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofkettering|001WR41PYNWXCAE2X4|reparent|{\"name\": \"Bellhaven of Kettering\", \"parent_id\": \"0015QAPLGS3FVYEEEM\"}",
+    "score": 10.38,
+    "site": {
+      "address": "3313 Wilmington Pike",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Kettering",
+      "name": "Bellhaven of Kettering",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-kettering",
+      "state": "OH",
+      "zip": "45429"
+    },
+    "target": {
+      "name": "Bellhaven of Kettering",
+      "parent_id": "0015QAPLGS3FVYEEEM"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001U6RW32TY0WSXZZB",
+      "billing_city": "Tiffin",
+      "billing_state": "OH",
+      "billing_street": "45 St Lawrence Dr",
+      "billing_zip": "44883",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 84000,
+      "name": "Bellhaven of Tiffin",
+      "note": "",
+      "outstanding_ar": 12400,
+      "parent_id": "001FWSQ30SFW6S7604",
+      "parent_name": "Cedar Trail Communities (Parent Account)",
+      "phone": "(614) 829-9278",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "chow_new_account",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:23:04+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenoftiffin|001U6RW32TY0WSXZZB|chow_new_account|{\"billing_city\": \"Tiffin\", \"billing_state\": \"OH\", \"billing_street\": \"45 St Lawrence Dr\", \"billing_zip\": \"44883\", \"care_type\": \"Skilled Nursing\", \"name\": \"Bellhaven of Tiffin\", \"note\": \"New account created under Bellhaven due to change-of-ownership SOP\", \"parent_id\": \"0015QAPLGS3FVYEEEM\", \"status\": \"Active\"}",
+    "score": 12.0,
+    "site": {
+      "address": "45 St Lawrence Dr",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Tiffin",
+      "name": "Bellhaven of Tiffin",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-tiffin",
+      "state": "OH",
+      "zip": "44883"
+    },
+    "target": {
+      "billing_city": "Tiffin",
+      "billing_state": "OH",
+      "billing_street": "45 St Lawrence Dr",
+      "billing_zip": "44883",
+      "care_type": "Skilled Nursing",
+      "name": "Bellhaven of Tiffin",
+      "note": "New account created under Bellhaven due to change-of-ownership SOP",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "status": "Active"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001A34WFSUYHCRBLFT",
+      "billing_city": "Marietta",
+      "billing_state": "OH",
+      "billing_street": "805 Colegate Drive",
+      "billing_zip": "45750",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 51250,
+      "name": "Bellhaven of Marietta",
+      "note": "",
+      "outstanding_ar": 3800,
+      "parent_id": "001FWSQ30SFW6S7604",
+      "parent_name": "Cedar Trail Communities (Parent Account)",
+      "phone": "(419) 353-5019",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "chow_new_account",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:23:12+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofmarietta|001A34WFSUYHCRBLFT|chow_new_account|{\"billing_city\": \"Marietta\", \"billing_state\": \"OH\", \"billing_street\": \"805 Colegate Dr\", \"billing_zip\": \"45750\", \"care_type\": \"Skilled Nursing\", \"name\": \"Bellhaven of Marietta\", \"note\": \"New account created under Bellhaven due to change-of-ownership SOP\", \"parent_id\": \"0015QAPLGS3FVYEEEM\", \"status\": \"Active\"}",
+    "score": 12.0,
+    "site": {
+      "address": "805 Colegate Dr",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Marietta",
+      "name": "Bellhaven of Marietta",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-marietta",
+      "state": "OH",
+      "zip": "45750"
+    },
+    "target": {
+      "billing_city": "Marietta",
+      "billing_state": "OH",
+      "billing_street": "805 Colegate Dr",
+      "billing_zip": "45750",
+      "care_type": "Skilled Nursing",
+      "name": "Bellhaven of Marietta",
+      "note": "New account created under Bellhaven due to change-of-ownership SOP",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "status": "Active"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001LGFPBJY4N9MB6KL",
+      "billing_city": "Lima",
+      "billing_state": "OH",
+      "billing_street": "3115 N Cole St",
+      "billing_zip": "45801",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 47000,
+      "name": "Bellhaven Crossings of Lima",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "001FJZYHR7MLFMNPLL",
+      "parent_name": "Harborview Care Group (Parent Account)",
+      "phone": "(734) 872-9575",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "reparent",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:23:17+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavencrossingsoflima|001LGFPBJY4N9MB6KL|reparent|{\"parent_id\": \"0015QAPLGS3FVYEEEM\"}",
+    "score": 12.0,
+    "site": {
+      "address": "3115 N Cole St",
+      "care_offerings": "Assisted Living",
+      "city": "Lima",
+      "name": "Bellhaven Crossings of Lima",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-crossings-of-lima",
+      "state": "OH",
+      "zip": "45801"
+    },
+    "target": {
+      "parent_id": "0015QAPLGS3FVYEEEM"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001H1JMVZWP46D5VUF",
+      "billing_city": "Zanesville",
+      "billing_state": "OH",
+      "billing_street": "2680 Maple Avenue",
+      "billing_zip": "43701",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Cedar Trail of Zanesville",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "001FWSQ30SFW6S7604",
+      "parent_name": "Cedar Trail Communities (Parent Account)",
+      "phone": "(517) 817-8191",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "reparent",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:23:21+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 0.65,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofzanesville|001H1JMVZWP46D5VUF|reparent|{\"billing_street\": \"2680 Maple Ave\", \"name\": \"Bellhaven of Zanesville\", \"parent_id\": \"0015QAPLGS3FVYEEEM\"}",
+    "score": 10.95,
+    "site": {
+      "address": "2680 Maple Ave",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Zanesville",
+      "name": "Bellhaven of Zanesville",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-zanesville",
+      "state": "OH",
+      "zip": "43701"
+    },
+    "target": {
+      "billing_street": "2680 Maple Ave",
+      "name": "Bellhaven of Zanesville",
+      "parent_id": "0015QAPLGS3FVYEEEM"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001RJU1X4NBWC1Q0G7",
+      "billing_city": "Chagrin Falls",
+      "billing_state": "OH",
+      "billing_street": "150 River St",
+      "billing_zip": "44022",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Riverbend Manor Care Center",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(517) 457-9548",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:23:29+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 0.26,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofchagrinfalls|001RJU1X4NBWC1Q0G7|update|{\"name\": \"Bellhaven of Chagrin Falls\"}",
+    "score": 9.77,
+    "site": {
+      "address": "150 River St",
+      "care_offerings": "Assisted Living",
+      "city": "Chagrin Falls",
+      "name": "Bellhaven of Chagrin Falls",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-chagrin-falls",
+      "state": "OH",
+      "zip": "44022"
+    },
+    "target": {
+      "name": "Bellhaven of Chagrin Falls"
+    }
+  },
+  {
+    "account": {
+      "account_id": "0017MN2JYAJBDS8WQZ",
+      "billing_city": "Portage",
+      "billing_state": "MI",
+      "billing_street": "8060 Willow Creek Lane",
+      "billing_zip": "49024",
+      "care_type": "Memory Care",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Sunny Acres Retirement Home",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(216) 898-7925",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:23:37+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 0.23,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenwillowcreek|0017MN2JYAJBDS8WQZ|update|{\"billing_street\": \"8060 Willow Creek Ln\", \"name\": \"Bellhaven Willow Creek\"}",
+    "score": 7.68,
+    "site": {
+      "address": "8060 Willow Creek Ln",
+      "care_offerings": "Memory Support",
+      "city": "Portage",
+      "name": "Bellhaven Willow Creek",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-willow-creek",
+      "state": "MI",
+      "zip": "49024"
+    },
+    "target": {
+      "billing_street": "8060 Willow Creek Ln",
+      "name": "Bellhaven Willow Creek"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001NXP9X46CWEPSLSV",
+      "billing_city": "Ashtabula",
+      "billing_state": "OH",
+      "billing_street": "PO Box 517",
+      "billing_zip": "44004",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven of Ashtabula",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(260) 440-4975",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:23:46+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofashtabula|001NXP9X46CWEPSLSV|update|{\"billing_street\": \"3156 W Prospect Rd\"}",
+    "score": 10.0,
+    "site": {
+      "address": "3156 W Prospect Rd",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Ashtabula",
+      "name": "Bellhaven of Ashtabula",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-ashtabula",
+      "state": "OH",
+      "zip": "44004"
+    },
+    "target": {
+      "billing_street": "3156 W Prospect Rd"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001CF3LDWVRGL09P4F",
+      "billing_city": "Portsmouth",
+      "billing_state": "OH",
+      "billing_street": "2222 Gallia St",
+      "billing_zip": "45626",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven of Portsmouth",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(330) 431-2495",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:23:50+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 1.0,
+      "zip_match": false
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofportsmouth|001CF3LDWVRGL09P4F|update|{\"billing_zip\": \"45662\"}",
+    "score": 8.0,
+    "site": {
+      "address": "2222 Gallia St",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Portsmouth",
+      "name": "Bellhaven of Portsmouth",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-portsmouth",
+      "state": "OH",
+      "zip": "45662"
+    },
+    "target": {
+      "billing_zip": "45662"
+    }
+  },
+  {
+    "account": null,
+    "action": "create",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:23:54+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": false,
+      "name_similarity": 0.31,
+      "zip_match": false
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofbatavia|new|create|{\"billing_city\": \"Batavia\", \"billing_state\": \"OH\", \"billing_street\": \"2000 Hospital Dr\", \"billing_zip\": \"45103\", \"care_type\": \"Skilled Nursing\", \"created_by_candidate\": true, \"name\": \"Bellhaven of Batavia\", \"note\": \"Created from Bellhaven website reconciliation\", \"parent_id\": \"0015QAPLGS3FVYEEEM\", \"status\": \"Active\"}",
+    "score": 2.94,
+    "site": {
+      "address": "2000 Hospital Dr",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Batavia",
+      "name": "Bellhaven of Batavia",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia",
+      "state": "OH",
+      "zip": "45103"
+    },
+    "target": {
+      "billing_city": "Batavia",
+      "billing_state": "OH",
+      "billing_street": "2000 Hospital Dr",
+      "billing_zip": "45103",
+      "care_type": "Skilled Nursing",
+      "created_by_candidate": true,
+      "name": "Bellhaven of Batavia",
+      "note": "Created from Bellhaven website reconciliation",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "status": "Active"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001GNU41AVXZRLLJ9P",
+      "billing_city": "New Albany",
+      "billing_state": "OH",
+      "billing_street": "240 Market St",
+      "billing_zip": "43054",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Union Square Senior Living",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "001DAAUWV2J3SHQJ34",
+      "parent_name": "Juniper Point Healthcare (Parent Account)",
+      "phone": "(260) 782-4620",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "reparent",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:23:59+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 0.49,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenatunionsquare|001GNU41AVXZRLLJ9P|reparent|{\"billing_street\": \"118 Union Square Dr\", \"name\": \"Bellhaven at Union Square\", \"parent_id\": \"0015QAPLGS3FVYEEEM\"}",
+    "score": 8.47,
+    "site": {
+      "address": "118 Union Square Dr",
+      "care_offerings": "Assisted Living",
+      "city": "New Albany",
+      "name": "Bellhaven at Union Square",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-at-union-square",
+      "state": "OH",
+      "zip": "43054"
+    },
+    "target": {
+      "billing_street": "118 Union Square Dr",
+      "name": "Bellhaven at Union Square",
+      "parent_id": "0015QAPLGS3FVYEEEM"
+    }
+  },
+  {
+    "account": null,
+    "action": "create",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:24:03+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": false,
+      "name_similarity": 0.31,
+      "zip_match": false
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofcarlisle|new|create|{\"billing_city\": \"Carlisle\", \"billing_state\": \"PA\", \"billing_street\": \"640 Walnut Bottom Rd\", \"billing_zip\": \"17015\", \"care_type\": \"Skilled Nursing\", \"created_by_candidate\": true, \"name\": \"Bellhaven of Carlisle\", \"note\": \"Created from Bellhaven website reconciliation\", \"parent_id\": \"0015QAPLGS3FVYEEEM\", \"status\": \"Active\"}",
+    "score": 2.94,
+    "site": {
+      "address": "640 Walnut Bottom Rd",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Carlisle",
+      "name": "Bellhaven of Carlisle",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-carlisle",
+      "state": "PA",
+      "zip": "17015"
+    },
+    "target": {
+      "billing_city": "Carlisle",
+      "billing_state": "PA",
+      "billing_street": "640 Walnut Bottom Rd",
+      "billing_zip": "17015",
+      "care_type": "Skilled Nursing",
+      "created_by_candidate": true,
+      "name": "Bellhaven of Carlisle",
+      "note": "Created from Bellhaven website reconciliation",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "status": "Active"
+    }
+  },
+  {
+    "account": null,
+    "action": "create",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:24:07+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": false,
+      "name_similarity": 1.0,
+      "zip_match": false
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesamberlymanor|new|create|{\"billing_city\": \"Hudson\", \"billing_state\": \"OH\", \"billing_street\": \"4390 Darrow Rd\", \"billing_zip\": \"44236\", \"care_type\": \"Assisted Living\", \"created_by_candidate\": true, \"name\": \"Amberly Manor\", \"note\": \"Created from Bellhaven website reconciliation\", \"parent_id\": \"0015QAPLGS3FVYEEEM\", \"status\": \"Active\"}",
+    "score": 3.0,
+    "site": {
+      "address": "4390 Darrow Rd",
+      "care_offerings": "Assisted Living",
+      "city": "Hudson",
+      "name": "Amberly Manor",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/amberly-manor",
+      "state": "OH",
+      "zip": "44236"
+    },
+    "target": {
+      "billing_city": "Hudson",
+      "billing_state": "OH",
+      "billing_street": "4390 Darrow Rd",
+      "billing_zip": "44236",
+      "care_type": "Assisted Living",
+      "created_by_candidate": true,
+      "name": "Amberly Manor",
+      "note": "Created from Bellhaven website reconciliation",
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "status": "Active"
+    }
+  },
+  {
+    "account": {
+      "account_id": "0013NUZQHQUEZ8DXEG",
+      "billing_city": "Chesterton",
+      "billing_state": "IN",
+      "billing_street": "1250 Northwest Franklin St",
+      "billing_zip": "46304",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Chesterton Senior Commons",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(216) 551-3978",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "update",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:24:12+00:00",
+    "decision": "approved",
+    "evidence": {
+      "city_match": true,
+      "name_similarity": 0.45,
+      "zip_match": true
+    },
+    "key": "httpsanalystassessmentproductionuprailwayappcommunitiesbellhavenofchesterton|0013NUZQHQUEZ8DXEG|update|{\"billing_street\": \"1250 NW Franklin Street\", \"name\": \"Bellhaven of Chesterton\"}",
+    "score": 8.36,
+    "site": {
+      "address": "1250 NW Franklin Street",
+      "care_offerings": "Short-Term Rehabilitation & Nursing",
+      "city": "Chesterton",
+      "name": "Bellhaven of Chesterton",
+      "source_url": "https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-chesterton",
+      "state": "IN",
+      "zip": "46304"
+    },
+    "target": {
+      "billing_street": "1250 NW Franklin Street",
+      "name": "Bellhaven of Chesterton"
+    }
+  },
+  {
+    "account": {
+      "account_id": "00116ETS45BL7DTQP7",
+      "billing_city": "Alliance",
+      "billing_state": "OH",
+      "billing_street": "1785 Freshley Ave",
+      "billing_zip": "44601",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven Care Center of Alliance",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(734) 358-4538",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "stale_crm",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:20:59+00:00",
+    "decision": "rejected",
+    "evidence": {},
+    "key": "stale|00116ETS45BL7DTQP7",
+    "score": 0,
+    "site": null,
+    "target": {
+      "note": "CRM account is under Bellhaven but was not found in the current website directory.",
+      "status": "Needs Review"
+    }
+  },
+  {
+    "account": {
+      "account_id": "0016PVXH4B25HWR7QE",
+      "billing_city": "Coldwater",
+      "billing_state": "MI",
+      "billing_street": "90 N Michigan Ave",
+      "billing_zip": "49036",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven of Coldwater",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(814) 581-1138",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "stale_crm",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:24:51+00:00",
+    "decision": "approved",
+    "evidence": {},
+    "key": "stale|0016PVXH4B25HWR7QE",
+    "score": 0,
+    "site": null,
+    "target": {
+      "note": "CRM account is under Bellhaven but was not found in the current website directory.",
+      "status": "Needs Review"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001SXSF4ELF0Z2LGDM",
+      "billing_city": "Sandusky",
+      "billing_state": "OH",
+      "billing_street": "2715 Columbus Ave",
+      "billing_zip": "44870",
+      "care_type": "Skilled Nursing",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 130000,
+      "name": "Bellhaven of Sandusky",
+      "note": "",
+      "outstanding_ar": 5200,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(260) 212-1086",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "stale_crm",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:24:55+00:00",
+    "decision": "approved",
+    "evidence": {},
+    "key": "stale|001SXSF4ELF0Z2LGDM",
+    "score": 0,
+    "site": null,
+    "target": {
+      "note": "CRM account is under Bellhaven but was not found in the current website directory.",
+      "status": "Needs Review"
+    }
+  },
+  {
+    "account": {
+      "account_id": "001QU150PM4Z15UA71",
+      "billing_city": "Owosso",
+      "billing_state": "MI",
+      "billing_street": "1120 West Main Street",
+      "billing_zip": "48867",
+      "care_type": "Assisted Living",
+      "chow_current_account": "",
+      "created_by_candidate": false,
+      "duplicate_of_account": "",
+      "lifetime_revenue": 0,
+      "name": "Bellhaven of Owosso",
+      "note": "",
+      "outstanding_ar": 0,
+      "parent_id": "0015QAPLGS3FVYEEEM",
+      "parent_name": "Bellhaven Senior Living (Parent Account)",
+      "phone": "(330) 383-5991",
+      "status": "Active",
+      "updated_at": "2026-11-26 21:08:03Z"
+    },
+    "action": "duplicate",
+    "created_at": "2026-11-26T21:20:32+00:00",
+    "decided_at": "2026-11-26T21:25:00+00:00",
+    "decision": "approved",
+    "evidence": {
+      "same_city_zip": true,
+      "survivor_account_id": "001EGU7BMJ942ZTRE6"
+    },
+    "key": "duplicate|001QU150PM4Z15UA71|001EGU7BMJ942ZTRE6",
+    "score": 0,
+    "site": null,
+    "target": {
+      "duplicate_of_account": "001EGU7BMJ942ZTRE6",
+      "note": "Duplicate CRM account; surviving copy is 001EGU7BMJ942ZTRE6",
+      "status": "Inactive"
+    }
+  }
+]
