@@ -1,0 +1,42 @@
+name: Bellhaven CRM Reconciliation
+
+on:
+  schedule:
+    - cron: "15 13 * * *"
+
+  workflow_dispatch:
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run scraper
+        run: python -m src.scraper
+
+      - name: Generate proposals
+        run: python -m src.pipeline
+        env:
+          APP_ENV: prod
+          BELLHAVEN_API_TOKEN: ${{ secrets.BELLHAVEN_API_TOKEN }}
+          BELLHAVEN_API_BASE_URL: ${{ secrets.BELLHAVEN_API_BASE_URL }}
+
+      - name: Upload pipeline artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bellhaven-reconciliation-output
+          path: |
+            data/locations.json
+            data/proposals.json
+            data/pipeline.log
