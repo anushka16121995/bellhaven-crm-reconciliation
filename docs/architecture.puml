@@ -1,0 +1,41 @@
+@startuml
+title Bellhaven CRM Reconciliation Architecture
+
+actor Scheduler
+actor Reviewer
+
+rectangle "Bellhaven Website" as Website
+rectangle "Reconciliation Pipeline" as Pipeline
+rectangle "Scraper" as Scraper
+rectangle "Matcher" as Matcher
+rectangle "CHOW Rule" as Chow
+database "CRM API" as CRM
+database "Local JSON State" as State
+rectangle "Logging and Monitoring" as Monitoring
+
+Scheduler --> Pipeline : Starts daily run
+
+Pipeline --> Scraper : Fetch communities
+Scraper --> Website : Read directory pages
+Website --> Scraper : Names, addresses, ZIPs, care types
+
+Pipeline --> CRM : Read CRM accounts
+Pipeline --> Matcher : Compare website and CRM data
+Matcher --> Chow : Evaluate parent changes
+Chow --> State : Save proposals and evidence
+
+Reviewer --> State : Review proposal
+Reviewer --> Pipeline : Approve or reject
+
+Pipeline --> CRM : Apply approved changes
+Pipeline --> Monitoring : Logs, metrics, health status
+
+note right of Chow
+If revenue > 0
+AND outstanding AR > 0:
+preserve old account,
+create new account,
+set chow_current_account.
+end note
+
+@enduml
