@@ -3,6 +3,7 @@ from src.logging_config import (
     create_run_id,
     log_event,
 )
+from src.monitoring import write_metrics
 import json
 from pathlib import Path
 
@@ -107,6 +108,12 @@ def generate_and_save_proposals(client):
     print(f"CRM accounts read: {len(crm_accounts)}")
     print(f"New proposals added: {len(new_proposals)}")
     print(f"Total proposals: {len(all_proposals)}")
+    return {
+        "website_locations": len(locations),
+        "crm_accounts_read": len(crm_accounts),
+        "new_proposals": len(new_proposals),
+        "total_proposals": len(all_proposals),
+    }
 
 
 if __name__ == "__main__":
@@ -122,8 +129,17 @@ if __name__ == "__main__":
     try:
         crm_client = CRMClient()
 
-        generate_and_save_proposals(
+        metrics = generate_and_save_proposals(
             crm_client
+        )
+
+        write_metrics(metrics)
+
+        log_event(
+            logger,
+            "pipeline_metrics_recorded",
+            run_id=run_id,
+            **metrics,
         )
 
         log_event(
