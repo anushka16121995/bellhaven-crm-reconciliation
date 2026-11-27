@@ -1,309 +1,156 @@
 # Bellhaven CRM Reconciliation
 
-## Overview
+This project reconciles Bellhaven Senior Living communities listed on the public website with accounts in the CRM sandbox. The website is treated as the source of truth for Bellhaven's current communities. The CRM is treated as the operational system that must be corrected carefully because accounts may be missing, renamed, duplicated, stale, or linked to the wrong parent company.
 
-Bellhaven Senior Living manages long-term care communities that may be acquired, renamed, duplicated, or moved between parent companies. These changes can make CRM ownership data inaccurate.
+The workflow is human-in-the-loop: the scraper and matcher create evidence-backed proposals, but no CRM change is made until a reviewer approves it in the local review application.
 
-This project compares Bellhaven's public community website with CRM accounts and identifies data-quality differences. It scrapes current communities, matches them to CRM accounts, applies the billing-protection CHOW rule, creates review proposals, records run metadata, and supports repeatable scheduled execution.
+## Architecture
 
-The website is treated as the source of truth for the current list of Bellhaven communities. The project inspects the CRM broadly to find possible matches, but it changes only accounts that are supported by a Bellhaven website location.
+![Bellhaven reconciliation architecture](docs/architecture.png)
 
-## Business problem
-
-Sales teams need to know whether a facility is independently owned or belongs to Bellhaven's corporate parent. Incorrect parent relationships can send outreach to the wrong organization and can create billing and contract problems.
-
-The CRM may contain:
-
-- Missing Bellhaven accounts
-- Outdated facility names
-- Outdated addresses or ZIP codes
-- Incorrect care types
-- Accounts under an incorrect parent company
-- Duplicate accounts
-- Accounts that no longer appear on the website
-
-## End-to-end flow
+The editable PlantUML source is [`docs/architecture.puml`](docs/architecture.puml). The flow is:
 
 ```text
-Bellhaven website
-        ↓
-Website scraper
-        ↓
-data/locations.json
-        ↓
-CRM API account reader
-        ↓
-Matching and evidence scoring
-        ↓
-CHOW billing safety rule
-        ↓
-data/proposals.json
-        ↓
-Approval workflow
-        ↓
-Approved CRM updates
-        ↓
-Logs, metrics, and audit data
+Bellhaven website -> scraper -> data/locations.json
+       -> CRM API reader -> matcher and evidence scoring
+       -> CHOW billing safety rule -> data/proposals.json
+       -> review grid -> approve or reject
+       -> approved CRM API write / rejected local decision
+       -> JSON logs, metrics, and audit artifacts
 ```
 
-The architecture source and preview are available here:
+## What the project does
 
-- `docs/architecture.puml`
-- `docs/architecture.png`
+The scraper reads all paginated community-directory pages and detail pages. For every Bellhaven location it stores the source URL, name, street address, city, state, ZIP code, and care offerings in `data/locations.json`. The matcher normalizes names and addresses by lowercasing them and removing punctuation, then compares ZIP, city, state, street address, and name similarity. ZIP and city are strong evidence. Name similarity helps detect renames, but a name alone is never enough to change an account. This prevents false matches such as Amberly Care Center in Grand Rapids, Michigan being confused with Bellhaven's Amberly Manor in Hudson, Ohio.
 
-## Matching approach
-
-The matcher compares website locations and CRM accounts using:
-
-1. ZIP code
-2. City
-3. State
-4. Street address
-5. Normalized name similarity
-
-Text is normalized by converting it to lowercase and removing punctuation. This allows values such as `45 St. Lawrence Dr.` and `45 St Lawrence Dr` to be compared.
-
-ZIP and city matches are strong evidence. Name similarity helps identify rebrands, but a name alone is never enough to change an account. For example, `Amberly Care Center` in Grand Rapids, Michigan is not matched to Bellhaven's `Amberly Manor` in Hudson, Ohio because the address, city, state, and parent company are different.
+The system classifies differences as confident matches, field updates, direct re-parenting, CHOW/new-account cases, missing CRM accounts, stale Bellhaven accounts, or duplicate candidates. Every proposal stores the website evidence, CRM evidence, score, target change, action, and stable idempotency key.
 
 ## CHOW billing rule
 
-CHOW means change of ownership.
+Before changing a facility's parent, the pipeline checks `lifetime_revenue` and `outstanding_ar`. If both values are greater than zero, the old account is preserved, a new account is created under the correct Bellhaven parent, and `chow_current_account` on the old account is set to the new account ID. If either value is zero, the existing account can be re-parented directly. The review grid displays the billing evidence before approval. There is no delete or merge operation.
 
-Before changing the parent of an existing CRM account, the pipeline checks:
+## Review application
 
-- `lifetime_revenue`
-- `outstanding_ar`
+The review UI presents proposals in a compact grid. A reviewer can filter by decision or action, search by facility/account, sort the queue, and open a proposal to see its details. The detail view shows website evidence, CRM evidence, match evidence, billing safety values, and the proposed API change.
 
-If both values are greater than zero:
+![Review queue grid](docs/screenshots/review-grid.png)
 
-1. Preserve the old account.
-2. Create a new account under Bellhaven.
-3. Set `chow_current_account` on the old account to the new account ID.
+![Proposal details](docs/screenshots/review-modal.png)
 
-If either value is zero, the existing account can be re-parented directly.
+Approve performs the proposed CRM API write and records the decision with a timestamp. Reject records the decision locally and leaves the CRM unchanged. The flow was validated with a safe Maplewood update and an Alliance rejection: the approved record showed the updated note and timestamp in the CRM API, while the rejected record remained unchanged.
 
-### Example: Tiffin
-
-The website listed `Bellhaven of Tiffin` at `45 St Lawrence Dr, Tiffin, OH 44883`. The CRM had the same facility under `Cedar Trail Communities`, with lifetime revenue of `$84,000` and outstanding AR of `$12,400`.
-
-Because both billing values were greater than zero, the old account was preserved. A new Bellhaven account was created and the old account was linked through `chow_current_account`.
-
-## Project structure
+## Repository structure
 
 ```text
 bellhaven-crm-reconciliation/
-│
 ├── src/
-│   ├── scraper.py          Website scraping and extraction
-│   ├── crm_client.py       CRM API client
+│   ├── scraper.py          Website scraper
+│   ├── crm_client.py       Authenticated CRM API client
 │   ├── matcher.py          Matching and evidence scoring
 │   ├── chow.py             Billing safety rule
-│   ├── proposals.py        Proposal generation and stable keys
-│   ├── config.py           Environment-specific configuration
-│   ├── pipeline.py         Main reconciliation pipeline
+│   ├── proposals.py        Proposal generation and idempotency
+│   ├── config.py           Environment configuration
+│   ├── pipeline.py         Reconciliation entry point
+│   ├── review_app.py       Local approval/rejection UI
+│   ├── seed_demo_queue.py  Creates two pending demo records
 │   ├── logging_config.py   Structured JSON logging
-│   └── monitoring.py       Health checks and run metrics
-│
+│   └── monitoring.py       Run metrics and health checks
 ├── tests/                  Unit tests
-├── data/
-│   ├── locations.json      Scraped website snapshot
-│   ├── proposals.json      Live runtime proposal queue
-│   ├── proposal_audit_snapshot.json
-│   ├── run_metrics.json    Latest run metrics
-│   └── pipeline.log        Structured runtime logs
-│
-├── docs/
-│   ├── architecture.puml   Editable PlantUML source
-│   └── architecture.png    Diagram preview
-│
-├── schedule/
+├── data/                   JSON state, logs, metrics, and audit output
+├── docs/                   PlantUML, architecture image, and screenshots
+├── schedule/               GitHub Actions and cron examples
 ├── .env.example
-├── requirements.txt
-└── run_pipeline.bat
+└── requirements.txt
 ```
-
-## Configuration
-
-Configuration is environment-specific:
-
-```text
-APP_ENV=dev  → .env.dev
-APP_ENV=qa   → .env.qa
-APP_ENV=cte  → .env.cte
-APP_ENV=prod → .env.prod
-```
-
-Example configuration:
-
-```text
-APP_ENV=dev
-BELLHAVEN_API_BASE_URL=https://analyst-assessment-production.up.railway.app/api/v1
-BELLHAVEN_API_TOKEN=replace-with-your-token
-```
-
-The real token must remain in a local ignored `.env.dev` file or in a deployment secret manager. It must never be committed to GitHub.
 
 ## Windows setup
 
-```cmd
-git clone YOUR_REPOSITORY_URL
-cd bellhaven-crm-reconciliation
+Run these commands from Command Prompt in the repository root:
 
+```cmd
+cd /d C:\Users\Jatin\bellhaven-crm-reconciliation
 py -m venv .venv
 call .venv\Scripts\activate
-
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 copy .env.example .env.dev
 ```
 
-Edit `.env.dev` and provide the CRM token.
+Edit `.env.dev` and add the personal sandbox token. The token must stay in the ignored environment file or a deployment secret manager. Do not commit it, place it in screenshots, or include it in the demo recording. The configuration supports `dev`, `qa`, `cte`, and `prod` through `APP_ENV`.
 
-## Running the project
+```cmd
+set APP_ENV=dev
+```
 
-Run the scraper:
+## Run the reconciliation flow
+
+Use module form (`python -m ...`) from the repository root so imports resolve correctly.
+
+Scrape the website and validate the JSON:
 
 ```cmd
 python -m src.scraper
+python -m json.tool data\locations.json
 ```
 
-The scraper collects all website communities and writes `data/locations.json`.
+The scraper should save 34 communities for this assessment copy.
 
-Generate proposals:
+Generate or refresh proposals:
 
 ```cmd
 python -m src.pipeline
 ```
 
-The pipeline reads website locations and CRM accounts, matches records, applies the CHOW rule, and writes the live proposal queue.
+The pipeline reads the website snapshot and CRM accounts, applies matching and CHOW logic, and adds only new pending proposals. Run it again to demonstrate idempotency; previously decided proposal keys should not be proposed again. The pipeline emits `pipeline_started`, `pipeline_metrics_recorded`, and `pipeline_completed` events with a unique `run_id`.
 
-Run the pipeline a second time to verify idempotency. Previously decided proposals should not be created again.
-
-Run the Windows shortcut:
+Inspect operational artifacts:
 
 ```cmd
-run_pipeline.bat
-```
-
-## Testing
-
-Run all tests:
-
-```cmd
-python -m unittest discover -s tests -v
-```
-
-The tests cover:
-
-- Website directory parsing
-- Detail-page parsing
-- Address and name normalization
-- Match scoring
-- Missing-account detection
-- CRM API pagination
-- CRM update and create payloads
-- CHOW behavior
-- Proposal idempotency
-- JSON log formatting
-
-## Logging and monitoring
-
-The pipeline writes structured JSON logs to `data/pipeline.log`. Each run includes a unique `run_id` so its events can be traced.
-
-Example events include:
-
-- `pipeline_started`
-- `pipeline_metrics_recorded`
-- `pipeline_completed`
-- `pipeline_failed`
-
-Run metrics are saved in `data/run_metrics.json` and include:
-
-- Website locations scraped
-- CRM accounts read
-- New proposals created
-- Total live proposals
-- Timestamp
-
-Run the health check:
-
-```cmd
+type data\pipeline.log
+type data\run_metrics.json
+python -m json.tool data\proposals.json
 python -m src.monitoring
 ```
 
-Recommended production alerts include failed runs, zero scraped locations, large unexpected changes in location count, CRM API errors, and proposals waiting for review too long.
+## Seed and run the local review UI
 
-## Scheduling
+The seed script creates two safe pending records so the approval workflow can be demonstrated locally without waiting for the live pipeline to produce a new queue:
 
-The repository includes:
-
-- `run_pipeline.bat` for Windows execution
-- `schedule/bellhaven-reconcile.yml` for GitHub Actions
-- `schedule/cron.txt` for Linux cron scheduling
-
-The scheduler runs scraping and proposal generation. It does not silently approve changes. Approval remains a separate controlled step.
-
-## Audit results
-
-The completed assessment run produced:
-
-```text
-34 website communities scraped
-35 proposals generated
-34 approved
-1 rejected
+```cmd
+python -m src.seed_demo_queue
+python -m src.review_app
 ```
 
-The historical audit is preserved in:
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Review a row, open its details, inspect the website/CRM/match/billing evidence, and click `Approve` or `Reject`. Stop the server with `Ctrl+C`. Refresh the page to see the decision recorded.
 
-```text
-data/proposal_audit_snapshot.json
+To validate an approved CRM write, use the account ID shown in the proposal:
+
+```cmd
+python -c "from src.crm_client import CRMClient; print(CRMClient().get_account('ACCOUNT_ID_HERE'))"
 ```
 
-The live runtime queue is:
+An approved record should show the changed field, note, and updated timestamp in the CRM response. A rejected proposal must leave the CRM record unchanged. The local queue records the decision and timestamp. The seed command is for demo/testing only and is not part of the daily scheduled job.
 
-```text
-data/proposals.json
+## Tests
+
+```cmd
+python -m unittest discover -s tests -v
+python -m py_compile src\scraper.py src\crm_client.py src\matcher.py src\chow.py src\proposals.py src\pipeline.py src\review_app.py
 ```
 
-## Git commit history
+Tests cover scraper parsing, HTML edge cases, normalization, match scoring, missing-account classification, CRM pagination and payloads, CHOW behavior, proposal generation, idempotency, and logging/monitoring behavior.
 
-The project was built through incremental commits:
+## Logging, monitoring, and scheduling
 
-```text
-Initialize project structure
-Add Bellhaven website scraper
-Add scraper parsing tests
-Add CRM API client
-Add CRM client tests
-Add CRM account matching logic
-Add CHOW billing safety rule
-Add proposal generation and idempotency
-Add environment-based configuration
-Add structured JSON logging
-Add daily reconciliation scheduling
-Add pipeline metrics and health checks
-Add PlantUML architecture diagram
-Preserve reconciliation audit results
-```
+Pipeline execution writes structured JSON logs to `data\pipeline.log` and run metrics to `data\run_metrics.json`. Each run has a unique ID. Useful signals include scraped-location count, CRM accounts read, API errors, new proposals, proposal counts by classification, pending queue age, zero-location runs, unexpectedly large website changes, and approval/write failures.
 
-## AI usage
+The repository includes `schedule\bellhaven-reconcile.yml` for GitHub Actions and `schedule\cron.txt` for cron. The scheduler runs scraping and proposal generation; it never silently approves proposals. For production, logs and metrics would be sent to a centralized collector, with Slack, email, or PagerDuty alerts for failed runs, CRM API failures, zero scraped locations, abnormal volume changes, and proposals waiting too long.
 
-AI assistance was used to understand the requirements, break the work into stages, design the scraper and matching logic, implement and debug tests, reason through CHOW cases, add logging and monitoring, create scheduling configuration, and prepare documentation.
+The next hardening phase would add retries with exponential backoff, rate limiting, circuit breakers, queue-based processing, database-backed proposals, SSO/OIDC with JWT and role-based approval, secret-manager integration, and Checkmarx/Sonatype security and dependency scans.
 
-The implementation was checked by running the scraper, validating the JSON output, executing the unit tests, inspecting API responses, checking proposal decisions, and verifying final CRM records.
+## Completed assessment result
 
-## Current limitation
+The completed audit processed 34 website communities and preserved an audit snapshot containing 35 proposals: 34 approved and 1 rejected. The historical result is stored in `data\proposal_audit_snapshot.json`; `data\proposals.json` is the live queue used for future idempotent runs.
 
-The review UI is intentionally deferred in the current rebuild while the core pipeline, data rules, tests, logging, monitoring, scheduling, and documentation are completed. Before final submission, the approval interface should be restored or replaced with an equivalent approval workflow so CRM writes cannot occur without explicit human approval.
+## Demo recording checklist
 
-## Future improvements
-
-- Add authenticated reviewer accounts
-- Store proposals and decisions in a transactional database
-- Add role-based approvals
-- Add API retry and exponential backoff
-- Add an outbox for partial-write recovery
-- Add centralized logs and PagerDuty or Slack alerts
-- Add mock CRM contract tests and end-to-end tests
-- Deploy the pipeline and approval service behind HTTPS
-- Store production secrets in a secret manager
+For the approximately two-minute recording, show the project root and review grid, open a proposal to show website/CRM/match/billing evidence, approve one proposal, reject another, refresh the queue, and verify the approved account through the CRM browser or API. Do not show the token. Set the recording to “anyone with the link can view” and paste the video URL into the assessment form.
