@@ -107,135 +107,183 @@ def apply_proposal(proposal, crm_client):
             f"Unsupported proposal action: {action}"
         )
 
-
 def render_page():
     proposals = load_proposals()
     rows = []
+    details = []
 
-    for proposal in proposals:
+    for index, proposal in enumerate(proposals):
         location = get_location(proposal)
         account = get_account(proposal)
 
-        decision = proposal.get(
-            "decision",
-            "pending",
+        action = proposal.get("action", "unknown")
+        decision = proposal.get("decision", "pending")
+
+        website_name = location.get(
+            "name",
+            "Not listed on current website",
         )
 
-        key = html.escape(
-            str(proposal_key(proposal))
+        city = location.get("city", "")
+
+        crm_name = account.get(
+            "name",
+            "No CRM account",
         )
 
-        action = html.escape(
-            proposal.get("action", "")
+        parent_name = account.get(
+            "parent_name",
+            "No parent information",
         )
 
-        website_name = html.escape(
-            location.get("name", "CRM-only account")
+        search_text = (
+            f"{action} {decision} "
+            f"{website_name} {crm_name} "
+            f"{city}"
+        ).lower()
+
+        evidence = proposal.get("evidence") or {}
+
+        evidence_text = json.dumps(
+            evidence,
+            indent=2,
         )
 
-        if location:
-            website_address_value = (
-                f"{location.get('address', '')}, "
-                f"{location.get('city', '')}, "
-                f"{location.get('state', '')} "
-                f"{location.get('zip', '')}"
-            )
-        else:
-            website_address_value = (
-                "Not listed on current website"
-            )
-
-        website_address = html.escape(
-            website_address_value
-        )
-
-        crm_name = html.escape(
-            account.get("name", "New CRM account")
-        )
-
-        crm_parent = html.escape(
-            account.get(
-                "parent_name",
-                "No parent information",
-            )
-        )
-
-        evidence = proposal.get(
-            "evidence",
-            {},
-        )
-
-        evidence_text = html.escape(
-            json.dumps(evidence)
-        )
-
-        target_text = html.escape(
-            json.dumps(
-                proposal.get("target", {}),
-                indent=2,
-            )
-        )
-
-        billing_text = (
-            f"Revenue: ${account.get('lifetime_revenue', 0):,.0f}"
-            f"<br>"
-            f"Outstanding AR: "
-            f"${account.get('outstanding_ar', 0):,.0f}"
+        target_text = json.dumps(
+            proposal.get("target", {}),
+            indent=2,
         )
 
         if decision == "pending":
-            decision_html = f"""
+            decision_badge = (
+                '<span class="badge pending">Pending</span>'
+            )
+
+            decision_buttons = f"""
                 <form method="post"
                       action="/decision">
                     <input type="hidden"
                            name="proposal_key"
-                           value="{key}">
+                           value="{html.escape(str(proposal_key(proposal)))}">
 
-                    <button name="decision"
-                            value="approved"
-                            class="approve">
+                    <button class="approve-button"
+                            name="decision"
+                            value="approved">
                         Approve
                     </button>
 
-                    <button name="decision"
-                            value="rejected"
-                            class="reject">
+                    <button class="reject-button"
+                            name="decision"
+                            value="rejected">
                         Reject
                     </button>
                 </form>
             """
         else:
-            decision_html = (
-                f"<strong>{html.escape(decision)}</strong>"
+            decision_badge = f"""
+                <span class="badge {decision}">
+                    {html.escape(decision.title())}
+                </span>
+            """
+
+            decision_buttons = (
+                "<p class='muted'>Decision already recorded.</p>"
             )
 
         rows.append(
             f"""
-            <tr>
-                <td><strong>{action}</strong></td>
+            <tr
+                data-search="{html.escape(search_text)}"
+                data-action="{html.escape(action)}"
+                data-decision="{html.escape(decision)}"
+                data-name="{html.escape(website_name.lower())}"
+            >
+                <td>
+                    <span class="action-badge">
+                        {html.escape(action.replace("_", " ").title())}
+                    </span>
+                </td>
 
                 <td>
-                    <strong>{website_name}</strong>
+                    <strong>{html.escape(website_name)}</strong>
+                </td>
+
+                <td>{html.escape(city or "—")}</td>
+
+                <td>
+                    {html.escape(crm_name)}
                     <br>
-                    {website_address}
+                    <small>{html.escape(parent_name)}</small>
                 </td>
+
+                <td>{decision_badge}</td>
 
                 <td>
-                    <strong>{crm_name}</strong>
-                    <br>
-                    Parent: {crm_parent}
+                    <button class="details-button"
+                            onclick="openDetails('details-{index}')">
+                        View details
+                    </button>
                 </td>
-
-                <td>{evidence_text}</td>
-
-                <td>{billing_text}</td>
-
-                <td>
-                    <pre>{target_text}</pre>
-                </td>
-
-                <td>{decision_html}</td>
             </tr>
+            """
+        )
+
+        details.append(
+            f"""
+            <template id="details-{index}">
+                <h2>{html.escape(website_name)}</h2>
+                <div class="detail-grid">
+                <div class="detail-section">
+                    <h3>CRM Account</h3>
+                    <p>
+                        <strong>{html.escape(crm_name)}</strong><br>
+                        Parent: {html.escape(parent_name)}<br>
+                        Account ID:
+                        {html.escape(account.get("account_id", "—"))}
+                    </p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Website Information</h3>
+                    <p>
+                        Address:
+                        {html.escape(location.get("address", "Not available"))}<br>
+                        City:
+                        {html.escape(location.get("city", "Not available"))}<br>
+                        State:
+                        {html.escape(location.get("state", "Not available"))}<br>
+                        ZIP:
+                        {html.escape(location.get("zip", "Not available"))}<br>
+                        Care offerings:
+                        {html.escape(location.get("care_offerings", "Not available"))}
+                    </p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Match Evidence</h3>
+                    <pre>{html.escape(evidence_text)}</pre>
+                </div>
+
+                <div class="detail-section billing">
+                    <h3>Billing Safety</h3>
+                    <p>
+                        Lifetime revenue:
+                        ${account.get("lifetime_revenue", 0):,.0f}<br>
+                        Outstanding AR:
+                        ${account.get("outstanding_ar", 0):,.0f}
+                    </p>
+                </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Proposed Change</h3>
+                    <pre>{html.escape(target_text)}</pre>
+                </div>
+
+                <div class="modal-actions">
+                    {decision_buttons}
+                </div>
+            </template>
             """
         )
 
@@ -243,102 +291,388 @@ def render_page():
     <!DOCTYPE html>
     <html>
     <head>
-        <title>Bellhaven Proposal Review</title>
+        <meta charset="utf-8">
+        <title>Bellhaven CRM Review</title>
 
         <style>
+            * {{
+                box-sizing: border-box;
+            }}
+
             body {{
+                margin: 0;
+                padding: 28px;
+                background: #f3f6f7;
+                color: #243238;
                 font-family: Arial, sans-serif;
-                margin: 25px;
-                background: #f4f6f8;
-                color: #222;
+            }}
+
+            .container {{
+                max-width: 1250px;
+                margin: auto;
             }}
 
             h1 {{
                 color: #24594c;
+                margin-bottom: 6px;
+            }}
+
+            .subtitle {{
+                color: #64727a;
+                margin-bottom: 24px;
+            }}
+
+            .toolbar {{
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin-bottom: 18px;
+            }}
+
+            input,
+            select {{
+                padding: 11px;
+                border: 1px solid #ccd6da;
+                border-radius: 7px;
+                font-size: 14px;
+            }}
+
+            input {{
+                min-width: 300px;
             }}
 
             table {{
                 width: 100%;
                 border-collapse: collapse;
                 background: white;
-                font-size: 13px;
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 4px 16px #dce4e7;
             }}
 
             th {{
-                background: #24594c;
-                color: white;
-                padding: 10px;
+                padding: 14px;
                 text-align: left;
+                color: white;
+                background: #24594c;
             }}
 
             td {{
-                border: 1px solid #d5dadd;
-                padding: 10px;
-                vertical-align: top;
+                padding: 14px;
+                border-bottom: 1px solid #e3e9eb;
+                vertical-align: middle;
             }}
 
-            tr:nth-child(even) {{
-                background: #f8fafb;
+            tr:hover {{
+                background: #f5faf8;
             }}
 
-            pre {{
-                white-space: pre-wrap;
-                max-width: 240px;
-                margin: 0;
+            small,
+            .muted {{
+                color: #738087;
+            }}
+
+            .action-badge,
+            .badge {{
+                display: inline-block;
+                padding: 6px 10px;
+                border-radius: 999px;
+                font-size: 12px;
+                font-weight: bold;
+            }}
+
+            .action-badge {{
+                color: white;
+                background: #3578a8;
+            }}
+
+            .badge.pending {{
+                color: #765600;
+                background: #fff0ad;
+            }}
+
+            .badge.approved {{
+                color: #11643c;
+                background: #ccefd9;
+            }}
+
+            .badge.rejected {{
+                color: #92271d;
+                background: #ffd7d2;
             }}
 
             button {{
-                border: none;
+                border: 0;
+                border-radius: 6px;
+                padding: 9px 13px;
                 color: white;
-                padding: 8px 12px;
-                margin: 3px;
+                font-weight: bold;
                 cursor: pointer;
-                border-radius: 4px;
             }}
 
-            .approve {{
+            button:hover {{
+                opacity: 0.84;
+            }}
+
+            .details-button {{
+                color: #24594c;
+                background: #dcefe8;
+            }}
+
+            .approve-button {{
                 background: #18864b;
             }}
 
-            .reject {{
+            .reject-button {{
                 background: #c0392b;
             }}
+            .modal {{
+                display: none;
+                position: fixed;
+                inset: 0;
+                padding: 12px;
+                background: rgba(20, 35, 40, 0.65);
+                overflow-y: auto;
+            }}
 
-            .summary {{
+            .modal.open {{
+                display: block;
+            }}
+
+            .modal-content {{
+                position: relative;
+                width: min(1100px, 100%);
+                max-height: calc(100vh - 24px);
+                overflow-y: auto;
+                margin: auto;
+                padding: 18px 22px;
                 background: white;
-                padding: 15px;
-                margin-bottom: 15px;
-                border-left: 5px solid #c9a227;
+                border-radius: 14px;
+            }}
+
+            .modal-content h2 {{
+                margin: 0 0 12px;
+                padding-right: 90px;
+                color: #263238;
+                font-size: 25px;
+            }}
+
+            .close-button {{
+                position: absolute;
+                top: 14px;
+                right: 16px;
+                color: white;
+                background: #64727a;
+            }}
+
+            .detail-grid {{
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }}
+
+            .detail-section {{
+                width: auto;
+                min-height: 0;
+                margin: 0;
+                padding: 11px;
+                border: 1px solid #dce4e7;
+                border-radius: 9px;
+            }}
+
+            .detail-section h3 {{
+                margin: 0 0 7px;
+                color: #24594c;
+                font-size: 16px;
+            }}
+
+            .detail-section p {{
+                margin: 0;
+                line-height: 1.3;
+            }}
+
+            .detail-section pre {{
+                max-height: 85px;
+                margin: 0;
+                overflow-y: auto;
+                padding: 8px;
+                font-size: 12px;
+            }}
+
+            .change-section {{
+                width: 100%;
+                margin-top: 10px;
+            }}
+
+            @media (max-width: 700px) {{
+                .detail-grid {{
+                    grid-template-columns: 1fr;
+                }}
             }}
         </style>
     </head>
 
     <body>
-        <h1>Bellhaven CRM Proposal Review</h1>
+        <div class="container">
+            <h1>Bellhaven CRM Review</h1>
 
-        <div class="summary">
-            Review the evidence before approving a proposal.
-            Approval writes to the CRM. Rejection leaves the
-            CRM unchanged.
+            <div class="subtitle">
+                Search and review proposals before CRM updates are applied.
+            </div>
+
+            <div class="toolbar">
+                <input
+                    id="searchBox"
+                    type="text"
+                    placeholder="Search facility, city, or CRM account"
+                    oninput="filterRows()"
+                >
+
+                <select id="actionFilter"
+                        onchange="filterRows()">
+                    <option value="">All actions</option>
+                    <option value="update">Update</option>
+                    <option value="create">Create</option>
+                    <option value="reparent">Reparent</option>
+                    <option value="chow_new_account">CHOW</option>
+                    <option value="stale_crm">Stale CRM</option>
+                    <option value="duplicate">Duplicate</option>
+                </select>
+
+                <select id="decisionFilter"
+                        onchange="filterRows()">
+                    <option value="">All decisions</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+
+                <select id="sortBy"
+                        onchange="sortRows()">
+                    <option value="name">Sort by facility</option>
+                    <option value="action">Sort by action</option>
+                    <option value="decision">Sort by decision</option>
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Facility</th>
+                        <th>City</th>
+                        <th>CRM Account</th>
+                        <th>Decision</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+
+                <tbody id="proposalBody">
+                    {"".join(rows)}
+                </tbody>
+            </table>
         </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Action</th>
-                    <th>Website Evidence</th>
-                    <th>CRM Evidence</th>
-                    <th>Match Evidence</th>
-                    <th>Billing Evidence</th>
-                    <th>Proposed Change</th>
-                    <th>Decision</th>
-                </tr>
-            </thead>
+        <div id="detailsModal"
+             class="modal"
+             onclick="closeOnBackground(event)">
+            <div class="modal-content">
+                <button class="close-button"
+                        onclick="closeDetails()">
+                    Close
+                </button>
 
-            <tbody>
-                {"".join(rows)}
-            </tbody>
-        </table>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+
+        {"".join(details)}
+
+        <script>
+            function filterRows() {{
+                const search = document
+                    .getElementById("searchBox")
+                    .value
+                    .toLowerCase();
+
+                const action = document
+                    .getElementById("actionFilter")
+                    .value;
+
+                const decision = document
+                    .getElementById("decisionFilter")
+                    .value;
+
+                document
+                    .querySelectorAll("#proposalBody tr")
+                    .forEach(row => {{
+                        const matchesSearch =
+                            row.dataset.search.includes(search);
+
+                        const matchesAction =
+                            !action ||
+                            row.dataset.action === action;
+
+                        const matchesDecision =
+                            !decision ||
+                            row.dataset.decision === decision;
+
+                        row.style.display =
+                            matchesSearch &&
+                            matchesAction &&
+                            matchesDecision
+                                ? ""
+                                : "none";
+                    }});
+            }}
+
+            function sortRows() {{
+                const body =
+                    document.getElementById("proposalBody");
+
+                const rows =
+                    Array.from(body.querySelectorAll("tr"));
+
+                const sortBy =
+                    document.getElementById("sortBy").value;
+
+                rows.sort((a, b) => {{
+                    return a.dataset[sortBy]
+                        .localeCompare(b.dataset[sortBy]);
+                }});
+
+                rows.forEach(row => body.appendChild(row));
+            }}
+
+            function openDetails(templateId) {{
+                const template =
+                    document.getElementById(templateId);
+
+                const content =
+                    document.getElementById("modalContent");
+
+                content.innerHTML = "";
+                content.appendChild(
+                    template.content.cloneNode(true)
+                );
+
+                document
+                    .getElementById("detailsModal")
+                    .classList.add("open");
+            }}
+
+            function closeDetails() {{
+                document
+                    .getElementById("detailsModal")
+                    .classList.remove("open");
+            }}
+
+            function closeOnBackground(event) {{
+                if (event.target.id === "detailsModal") {{
+                    closeDetails();
+                }}
+            }}
+        </script>
     </body>
     </html>
     """
